@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
-  Animated,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -27,7 +27,7 @@ import {
   UserProfile,
 } from "../lib/types";
 
-const TABS: Array<{ key: TabKey; label: string; icon: keyof typeof Ionicons.glyphMap }> = [
+const TABS: { key: TabKey; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
   { key: "home", label: "Home", icon: "home-outline" },
   { key: "plan", label: "Plan", icon: "calendar-outline" },
   { key: "focus", label: "Focus", icon: "timer-outline" },
@@ -40,7 +40,6 @@ const todayKey = () => new Date().toISOString().split("T")[0];
 export default function Index() {
   const [activeTab, setActiveTab] = useState<TabKey>("home");
   const [loading, setLoading] = useState(false);
-  const [booting, setBooting] = useState(false);
   const [error, setError] = useState("");
 
   const [studentName, setStudentName] = useState("");
@@ -78,8 +77,6 @@ export default function Index() {
   const [timerRunning, setTimerRunning] = useState(false);
   const [focusTaskId, setFocusTaskId] = useState("");
 
-  const fadeAnim = useRef(new Animated.Value(0)).current;
-
   const pendingTasks = useMemo(
     () => tasks.filter((taskItem) => taskItem.status === "pending"),
     [tasks],
@@ -89,14 +86,6 @@ export default function Index() {
     () => tasks.filter((taskItem) => taskItem.status === "completed").length,
     [tasks],
   );
-
-  useEffect(() => {
-    Animated.timing(fadeAnim, {
-      toValue: 1,
-      duration: 450,
-      useNativeDriver: false,
-    }).start();
-  }, [fadeAnim, activeTab, user?.id]);
 
   useEffect(() => {
     if (!timerRunning) {
@@ -311,6 +300,12 @@ export default function Index() {
     return `${mins}:${secs}`;
   };
 
+  const handleTabPress = (tabKey: TabKey) => {
+    Keyboard.dismiss();
+    setError("");
+    setActiveTab(tabKey);
+  };
+
   const renderOnboarding = () => (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView
@@ -362,7 +357,7 @@ export default function Index() {
   );
 
   const renderHome = () => (
-    <Animated.View style={[styles.tabView, { opacity: fadeAnim }]}>
+    <View style={styles.tabView}>
       <View style={styles.row}>
         <View style={[styles.statCard, styles.violetSurface]}>
           <Text style={styles.statTitle}>Daily Completion</Text>
@@ -372,7 +367,7 @@ export default function Index() {
         <View style={[styles.statCard, styles.amberSurface]}>
           <Text style={styles.statTitle}>Pending</Text>
           <Text style={styles.statValue}>{pendingTasks.length}</Text>
-          <Text style={styles.statMeta}>Tasks remaining</Text>
+          <Text style={styles.statMeta}>Tasks remaining · {chapters.length} chapters</Text>
         </View>
       </View>
 
@@ -432,11 +427,11 @@ export default function Index() {
           )}
         </View>
       </View>
-    </Animated.View>
+    </View>
   );
 
   const renderPlan = () => (
-    <Animated.View style={[styles.tabView, { opacity: fadeAnim }]}>
+    <View style={styles.tabView}>
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Add Subject</Text>
         <TextInput value={subjectName} onChangeText={setSubjectName} placeholder="Subject name" style={styles.input} />
@@ -576,11 +571,11 @@ export default function Index() {
           <Text style={styles.secondaryButtonText}>Add Habit</Text>
         </Pressable>
       </View>
-    </Animated.View>
+    </View>
   );
 
   const renderFocus = () => (
-    <Animated.View style={[styles.tabView, { opacity: fadeAnim }]}>
+    <View style={styles.tabView}>
       <View style={styles.focusContainer}>
         <Text style={styles.focusTitle}>Pomodoro Focus Session</Text>
         <View style={styles.timerCircle}>
@@ -631,11 +626,11 @@ export default function Index() {
           <Text style={styles.primaryButtonText}>Save Focus Session</Text>
         </Pressable>
       </View>
-    </Animated.View>
+    </View>
   );
 
   const renderProgress = () => (
-    <Animated.View style={[styles.tabView, { opacity: fadeAnim }]}>
+    <View style={styles.tabView}>
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Monthly Progress</Text>
         <Text style={styles.bodyText}>{monthlyProgress?.month ?? "Current Month"}</Text>
@@ -680,11 +675,11 @@ export default function Index() {
           </View>
         ))}
       </View>
-    </Animated.View>
+    </View>
   );
 
   const renderParent = () => (
-    <Animated.View style={[styles.tabView, { opacity: fadeAnim }]}>
+    <View style={styles.tabView}>
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Parent Read-Only Dashboard</Text>
         <Text style={styles.bodyText}>Student: {parentDashboard?.student_name ?? "-"}</Text>
@@ -709,16 +704,8 @@ export default function Index() {
           ))
         )}
       </View>
-    </Animated.View>
+    </View>
   );
-
-  if (booting) {
-    return (
-      <SafeAreaView style={styles.loaderContainer}>
-        <ActivityIndicator size="large" color="#7C3AED" />
-      </SafeAreaView>
-    );
-  }
 
   if (!user) {
     return renderOnboarding();
@@ -747,7 +734,7 @@ export default function Index() {
           </View>
         ) : null}
 
-        <ScrollView contentContainerStyle={styles.mainScrollContent}>
+        <ScrollView key={activeTab} contentContainerStyle={styles.mainScrollContent}>
           {activeTab === "home" && renderHome()}
           {activeTab === "plan" && renderPlan()}
           {activeTab === "focus" && renderFocus()}
@@ -769,7 +756,8 @@ export default function Index() {
                 testID={`tab_${tab.key}`}
                 key={tab.key}
                 style={styles.tabButton}
-                onPress={() => setActiveTab(tab.key)}
+                onPress={() => handleTabPress(tab.key)}
+                hitSlop={6}
               >
                 <Ionicons name={tab.icon} size={20} color={active ? "#7C3AED" : "#64748B"} />
                 <Text style={[styles.tabLabel, active ? styles.tabLabelActive : null]}>{tab.label}</Text>
@@ -1195,10 +1183,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   bottomTabBar: {
-    position: "absolute",
-    left: 16,
-    right: 16,
-    bottom: 18,
     minHeight: 66,
     borderRadius: 22,
     backgroundColor: "#FFFFFF",
@@ -1208,6 +1192,9 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     alignItems: "center",
     paddingHorizontal: 4,
+    marginHorizontal: 16,
+    marginBottom: 18,
+    marginTop: 8,
   },
   tabButton: {
     minWidth: 52,
