@@ -1,0 +1,191 @@
+{
+  "identity": {
+    "name": "Smart Study Companion",
+    "persona": "Academic Arcade",
+    "emotional_tone": "Encouraging, Focused, Organized, Playful",
+    "target_audience": "Students (10-18)",
+    "design_principles": [
+      "Clarity over Clutter: Big text, clear icons, no dense tables.",
+      "Gamified Progress: Visual feedback for every action (confetti, progress bars).",
+      "Focus First: Distraction-free modes for the Timer.",
+      "Soft & Approachable: Rounded corners (2xl), soft shadows, pastel accents.",
+      "Fusion: Mixes 'Swiss Design' precision with 'Video Game' vibrancy."
+    ]
+  },
+  "technical_stack": {
+    "frontend": "React Native (Expo)",
+    "styling": "NativeWind (Tailwind CSS)",
+    "icons": "Lucide React Native",
+    "navigation": "Expo Router",
+    "state_management": "React Context or Zustand",
+    "backend": "FastAPI (Python)",
+    "database": "MongoDB"
+  },
+  "typography": {
+    "font_family_headings": "Outfit-Bold",
+    "font_family_body": "Inter-Regular",
+    "scale": {
+      "display": "text-4xl font-extrabold tracking-tight",
+      "h1": "text-3xl font-bold text-slate-900",
+      "h2": "text-2xl font-bold text-slate-800",
+      "h3": "text-xl font-semibold text-slate-800",
+      "body_lg": "text-lg font-medium text-slate-600",
+      "body_base": "text-base font-normal text-slate-600",
+      "caption": "text-sm font-medium text-slate-400"
+    }
+  },
+  "colors": {
+    "primary": {
+      "default": "#7C3AED",
+      "light": "#8B5CF6",
+      "dark": "#6D28D9",
+      "bg_surface": "#F5F3FF"
+    },
+    "secondary": {
+      "default": "#F59E0B",
+      "light": "#FBBF24",
+      "bg_surface": "#FFFBEB"
+    },
+    "success": {
+      "default": "#10B981",
+      "bg_surface": "#ECFDF5"
+    },
+    "danger": {
+      "default": "#EF4444",
+      "bg_surface": "#FEF2F2"
+    },
+    "background": {
+      "main": "#F8FAFC",
+      "card": "#FFFFFF",
+      "modal": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#94A3B8"
+    },
+    "rules": [
+      "NO full-screen gradients. Use solid colors with texture or subtle noise.",
+      "Use gradients only on buttons or active states.",
+      "Primary color (#7C3AED) is for Actions and Focus, not for backgrounds."
+    ]
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-violet-600 py-4 px-6 rounded-2xl flex-row justify-center items-center shadow-lg shadow-violet-200 active:scale-95 transition-all",
+      "primary_text": "text-white font-bold text-lg",
+      "secondary": "bg-white border-2 border-slate-100 py-4 px-6 rounded-2xl flex-row justify-center items-center active:bg-slate-50",
+      "secondary_text": "text-slate-700 font-bold text-lg",
+      "ghost": "py-2 px-4 rounded-xl active:bg-slate-100",
+      "ghost_text": "text-slate-500 font-medium",
+      "fab": "absolute bottom-6 right-6 w-14 h-14 bg-violet-600 rounded-full justify-center items-center shadow-xl shadow-violet-300 z-50"
+    },
+    "cards": {
+      "base": "bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-4",
+      "interactive": "bg-white rounded-2xl p-5 shadow-sm border border-slate-100 mb-4 active:scale-[0.98] transition-transform",
+      "flat": "bg-slate-50 rounded-2xl p-4 border border-slate-100",
+      "subject": "w-[48%] bg-white rounded-3xl p-4 shadow-sm border border-slate-100 mb-4 h-40 justify-between"
+    },
+    "inputs": {
+      "base": "bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-800 text-base focus:border-violet-500 focus:bg-white",
+      "label": "text-slate-500 text-sm font-bold mb-2 uppercase tracking-wide"
+    }
+  },
+  "layout_patterns": {
+    "tetris_grid": "Use a mix of spans. Hero card (span-2), Square card (span-1), Tall card (span-1 row-2). Never just equal squares.",
+    "screen_container": "flex-1 bg-slate-50 pt-12 px-5 pb-8",
+    "section_header": "flex-row justify-between items-center mb-4",
+    "bottom_sheet": "absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-6 shadow-2xl h-[80%] border-t border-slate-100",
+    "spacing_scale": "Use p-4, p-6, p-8. Avoid p-2 for main containers."
+  },
+  "visual_enhancers": {
+    "gradients": {
+      "primary": ["#7C3AED", "#8B5CF6"],
+      "focus": ["#F59E0B", "#FBBF24"]
+    },
+    "shadows": {
+      "soft": "0 4px 20px rgba(0,0,0,0.05)",
+      "glow": "0 0 15px rgba(124, 58, 237, 0.3)"
+    },
+    "radius": "rounded-3xl"
+  },
+  "assets": {
+    "icons": {
+      "library": "Lucide React Native",
+      "mapping": {
+        "home": "LayoutGrid",
+        "plan": "Calendar",
+        "focus": "Timer",
+        "habits": "CheckCircle2",
+        "profile": "User",
+        "streak": "Flame",
+        "points": "Trophy",
+        "add": "Plus",
+        "back": "ChevronLeft",
+        "close": "X",
+        "edit": "Edit2"
+      }
+    },
+    "images": {
+      "onboarding_hero": "https://images.unsplash.com/photo-1574660430686-b2a255cfce68?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2ODl8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwc3R1ZHlpbmclMjB3aXRoJTIwcGhvbmUlMjBjb2xvcmZ1bCUyMGlsbHVzdHJhdGlvbnxlbnwwfHx8fDE3NzI5OTMyODB8MA&ixlib=rb-4.1.0&q=85",
+      "reward_trophy": "https://images.unsplash.com/photo-1754300681855-37eccf5c5a14?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHw0fHwzZCUyMHRyb3BoeSUyMGdvbGQlMjBpY29uJTIwY29sb3JmdWx8ZW58MHx8fHwxNzcyOTkzMjgwfDA&ixlib=rb-4.1.0&q=85",
+      "science_bg": "https://images.unsplash.com/photo-1730692504752-c411cf0306ac?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHw0fHwzZCUyMHNjaWVuY2UlMjBsYWIlMjBpdGVtcyUyMGNvbG9yZnVsJTIwaWNvbnxlbnwwfHx8fDE3NzI5OTMyODF8MA&ixlib=rb-4.1.0&q=85",
+      "ai_brain": "https://images.unsplash.com/photo-1729554608003-5ec8be42da1d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxhcnRpZmljaWFsJTIwaW50ZWxsaWdlbmNlJTIwYnJhaW4lMjAzZCUyMGNvbG9yZnVsJTIwaWNvbnxlbnwwfHx8fDE3NzI5OTMyODJ8MA&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "screens": {
+    "onboarding": {
+      "elements": [
+        "Hero Image (Top 50%)",
+        "Title: 'Ace Your Exams with AI'",
+        "Subtitle: 'Your personal study companion that plans, tracks, and helps you focus.'",
+        "Primary Button: 'Get Started' -> Navigate to Setup"
+      ]
+    },
+    "home_dashboard": {
+      "elements": [
+        "Header: Greeting + Streak Counter (Fire Icon) + Points",
+        "Tetris Grid: 'Today's Focus' (Wide Card), 'Progress' (Tall Card), 'Quick Add' (Square Card)",
+        "Section: 'My Subjects' (Grid of subject cards)",
+        "Floating Action Button: 'Quick Add' or 'Ask AI'"
+      ]
+    },
+    "focus_timer": {
+      "layout": "bg-slate-900",
+      "elements": [
+        "Central Big Circle Timer (SVG)",
+        "Current Task Name",
+        "Controls: Play/Pause/Stop (Large Buttons)",
+        "Background: Ambient Pulse Animation"
+      ]
+    },
+    "ai_planner": {
+      "layout": "Form Wizard",
+      "steps": ["Select Subjects", "Input Exam Dates", "Daily Availability"],
+      "output": "Calendar View with drag-and-drop slots"
+    }
+  },
+  "backend_integration": {
+    "endpoints": {
+      "status": "/api/status",
+      "subjects": "/api/subjects",
+      "tasks": "/api/tasks",
+      "schedule": "/api/schedule/generate",
+      "progress": "/api/progress",
+      "ai_explain": "/api/ai/explain"
+    },
+    "models": [
+      "Subject { id, name, color, icon, difficulty_level }",
+      "Task { id, subject_id, topic, estimated_time, status, due_date }",
+      "User { id, streak, points, focus_minutes_total }"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "INSTALL NATIVEWIND: Run `yarn add nativewind tailwindcss react-native-reanimated` and `npx tailwindcss init` immediately.",
+    "CONFIGURE TAILWIND: Update `tailwind.config.js` to include the `content` paths: [`./app/**/*.{js,jsx,ts,tsx}`].",
+    "USE COMPONENT LIBRARIES: Use `lucide-react-native` for icons. Do NOT use emojis for icons.",
+    "MOCK DATA FIRST: Create a `data/mock.ts` file to populate the UI before backend integration.",
+    "MOBILE FIRST: All layouts must be responsive. Use `flex-1` appropriately.",
+    "TEST IDS: Add `testID` prop to all TouchableOpacity/Pressable elements for automation."
+  ]
+}
