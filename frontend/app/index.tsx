@@ -55,6 +55,8 @@ export default function Index() {
 
   const [habitTitle, setHabitTitle] = useState("");
   const [explainTopic, setExplainTopic] = useState("");
+const [tutorQuestion, setTutorQuestion] = useState("");
+const [tutorAnswer, setTutorAnswer] = useState("");
   const [explainResult, setExplainResult] = useState<{
     simple_explanation: string;
     key_points: string[];
@@ -259,6 +261,16 @@ export default function Index() {
   };
 
   const handleExplain = async () => {
+const handleTutor = async () => {
+  await withLoader(async () => {
+    const response = await api.post<{ answer: string }>("/api/tutor", {
+      question: tutorQuestion,
+      grade_level: gradeLevel || "Middle School",
+    });
+
+    setTutorAnswer(response.answer);
+  });
+};
     await withLoader(async () => {
       const response = await api.post<{
         simple_explanation: string;
@@ -558,7 +570,50 @@ export default function Index() {
           </View>
         ) : null}
       </View>
+<View style={styles.card}>
+  <Text style={styles.sectionTitle}>AI Concept Explainer</Text>
 
+  <TextInput
+    value={explainTopic}
+    onChangeText={setExplainTopic}
+    placeholder="Enter topic (Example: Photosynthesis)"
+    style={styles.input}
+  />
+
+  <Pressable style={styles.primaryButton} onPress={handleExplain}>
+    <Text style={styles.primaryButtonText}>Explain Concept</Text>
+  </Pressable>
+
+  {explainResult ? (
+    <View style={styles.explainBox}>
+      <Text style={styles.bodyText}>{explainResult}</Text>
+    </View>
+  ) : null}
+</View>
+
+
+{/* ADD AI TUTOR HERE */}
+
+<View style={styles.card}>
+  <Text style={styles.sectionTitle}>AI Tutor (Ask Anything)</Text>
+
+  <TextInput
+    value={tutorQuestion}
+    onChangeText={setTutorQuestion}
+    placeholder="Ask your question (Example: What is gravity?)"
+    style={styles.input}
+  />
+
+  <Pressable style={styles.primaryButton} onPress={handleTutor}>
+    <Text style={styles.primaryButtonText}>Ask AI Tutor</Text>
+  </Pressable>
+
+  {tutorAnswer ? (
+    <View style={styles.explainBox}>
+      <Text style={styles.bodyText}>{tutorAnswer}</Text>
+    </View>
+  ) : null}
+</View>
       <View style={styles.card}>
         <Text style={styles.sectionTitle}>Create Habit</Text>
         <TextInput
